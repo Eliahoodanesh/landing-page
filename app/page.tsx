@@ -1,65 +1,73 @@
-import Image from "next/image";
+import Form from "./components/Form";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="relative min-h-screen overflow-hidden bg-[#030712] flex items-center justify-center p-6 selection:bg-cyan-500/30">
+      
+      {/* 🔮 שכבות גלואו דינמיות וקטנות יותר (נעות ברקע) */}
+      <div 
+        className="absolute w-[400px] h-[400px] bg-blue-600/15 blur-[120px] rounded-full mix-blend-screen"
+        style={{
+          top: '10%',
+          left: '15%',
+          animation: 'float-slow 25s infinite alternate ease-in-out'
+        }}
+      />
+      <div 
+        className="absolute w-[450px] h-[450px] bg-cyan-500/10 blur-[140px] rounded-full mix-blend-screen"
+        style={{
+          bottom: '15%',
+          right: '10%',
+          animation: 'float-slow 30s infinite alternate-reverse ease-in-out'
+        }}
+      />
+      <div 
+        className="absolute w-[500px] h-[500px] bg-indigo-500/5 blur-[160px] rounded-full"
+        style={{
+          top: '40%',
+          left: '35%',
+          animation: 'float-slow 20s infinite alternate ease-in-out'
+        }}
+      />
+
+      {/* 🌌 גריד עדין וחד יותר */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
+      
+      {/* 💡 נקודות אור קטנות קבועות (לאפקט עומק) */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(59,130,246,0.08),transparent_50%)] pointer-events-none" />
+
+      {/* 🎛️ מיכל מרכזי */}
+      <div className="relative w-full max-w-xl z-10">
+        
+        {/* הילה היקפית ממוקדת מאחורי הכרטיס */}
+        <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-blue-500/10 via-cyan-500/5 to-indigo-500/10 blur-2xl opacity-70 pointer-events-none" />
+
+        {/* 💳 כרטיס זכוכית (Glassmorphism משופר) */}
+        <div className="relative bg-[#0b1329]/50 border border-white/[0.07] backdrop-blur-2xl rounded-3xl shadow-[0_0_50px_-12px_rgba(0,0,0,0.7)] p-8 md:p-10 transition-all duration-500 hover:scale-[1.005] hover:border-white/[0.12] hover:shadow-[0_0_60px_-10px_rgba(6,182,212,0.05)]">
+          
+          {/* קו דקורטיבי עליון זוהר */}
+          <div className="h-[2px] w-20 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 rounded-full mb-8 opacity-80" />
+
+          {/* אפקט תאורה פנימי עדין מלמעלה */}
+          <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none" />
+
+          {/* הטופס */}
+          <div className="relative">
+            <Form />
+          </div>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </div>
+
+      {/* ✨ הזרקת קוד האנימציה באמצעות HTML סטנדרטי התואם ל-Server Components */}
+      <style dangerouslySetInnerHTML={{__html: `
+        @keyframes float-slow {
+          0% { transform: translate(0px, 0px) scale(1); }
+          50% { transform: translate(40px, -60px) scale(1.1); }
+          100% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+      `}} />
+
+    </main>
   );
 }
