@@ -70,6 +70,7 @@ export default function Form() {
     return error;
   };
 
+// מעדכן את הזיכרון בכל הקלדה ומעלים שגיאות ישנות בזמן אמת
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -80,12 +81,14 @@ export default function Form() {
     }
   };
 
+// בודק ומציג שגיאה על השדה רק ברגע שהמשתמש מסיים ועוזב אותו
   const handleBlur = (e: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     const fieldError = validateField(name, value);
     setErrors((prev) => ({ ...prev, [name]: fieldError }));
   };
 
+  // בדיקה מרוכזת של כל השדות יחד ומחזיר true רק אם הכל תקין
   const validateAll = (): boolean => {
     const nameError = validateField("name", form.name);
     const emailError = validateField("email", form.email);
@@ -97,10 +100,11 @@ export default function Form() {
       message: messageError, 
     });
 
-    // מחזיר אמת רק אם כל 3 השדות תקינים ומלאים
+    // מחזיר true רק אם כל 3 השדות תקינים ומלאים
     return !nameError && !emailError && !messageError;
   };
 
+  // מופעל בלחיצת שלח: עוצר רענון דף, בודק תקינות ושולח את המידע לשרת
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validateAll()) return; // עוצר את השליחה אם אחד מהשדות ריק
